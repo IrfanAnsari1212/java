@@ -1,0 +1,113 @@
+1. What is Vector?
+Vector is a legacy implementation of the List interface that stores elements in a dynamically resizable array.
+
+Its important characteristics:
+- Maintains insertion order.
+- Allows duplicate elements.
+- Allows null elements.
+- Provides index-based access.
+- Its methods are synchronized.
+Example:
+import java.util.Vector;
+
+public class Main {
+    public static void main(String[] args) {
+
+        Vector<Integer> numbers = new Vector<>(2);
+
+        numbers.add(10);
+        numbers.add(20);
+        numbers.add(30);
+
+        System.out.println(numbers);
+        System.out.println(numbers.size());
+        System.out.println(numbers.capacity());
+    }
+}
+
+
+Output:
+[10, 20, 30]
+3
+4
+
+
+2. How does Vector grow internally?
+This is an important difference between Vector and ArrayList.
+
+Vector has two constructors relevant to capacity growth:
+Vector<Integer> v1 = new Vector<>();
+
+Vector<Integer> v2 = new Vector<>(10);
+
+Vector<Integer> v3 = new Vector<>(10, 5);
+
+
+The third constructor accepts:
+- Initial capacity = 10
+- Capacity increment = 5
+Vector's growth mechanism
+There are two situations.
+
+Case 1: Capacity increment is not specified
+
+When Vector becomes full, its capacity normally doubles.
+
+For example:
+Initial capacity = 2
+
+After adding third element:
+
+New capacity = 4
+
+After adding fifth element:
+
+New capacity = 8
+
+
+Case 2: Capacity increment is specified
+
+When Vector becomes full, it increases by the specified increment.
+
+For example:
+Vector<Integer> numbers = new Vector<>(2, 3);
+
+
+Growth:
+Operation	Capacity
+Initial	2
+Add third element	5
+Add sixth element	8
+Add ninth element	11
+
+This is the capacity growth policy of the standard OpenJDK implementation.
+3. How does Vector differ from ArrayList internally?
+Feature	ArrayList	Vector
+Internal structure	Dynamic array	Dynamic array
+Default capacity	Lazily initialized; first insertion normally creates capacity 10	10
+Growth	Approximately 1.5x	Normally 2x
+Synchronization	No	Yes
+Capacity getter	No public getter	capacity()
+Status	Modern	Legacy
+
+One important developer point: synchronization of individual Vector methods does not guarantee that a sequence of operations is atomic.
+
+For modern concurrent applications, choose a concurrency mechanism based on the actual requirements.
+
+Your turn — Interview question
+Vector · Question 12
+Consider this code:
+Vector<Integer> v = new Vector<>(2, 3);
+
+v.add(10);
+v.add(20);
+v.add(30);
+v.add(40);
+v.add(50);
+v.add(60);
+
+System.out.println(v.size());
+System.out.println(v.capacity());
+
+
+What will be the output, and explain why?
